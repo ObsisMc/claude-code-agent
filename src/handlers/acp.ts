@@ -25,7 +25,7 @@ export function forwardAcpFrame(
     });
     return;
   }
-  log.debug("host ACP frame forwarded to the adapter", {
+  log.trace("host ACP frame forwarded to the adapter", {
     context: summarize(frame),
   });
   return client.writeAcp(frame);

@@ -722,6 +722,31 @@ Deno.test("a local adapter's diagnostics are kept verbatim", async () => {
   }
 });
 
+Deno.test("a per-frame ACP record is trace, not debug", async () => {
+  const records: string[] = [];
+  installLogger(createLogger({ write: (line) => records.push(line) }));
+  try {
+    const adapter = new ScriptedAdapter();
+    const forwarded: JsonValue[] = [];
+    const client = new ClaudeClient({
+      spawn: (_cwd, env) => adapter.spawn(env),
+      onAcpFrame: (frame) => forwarded.push(frame),
+    });
+    await client.start("/workspace");
+    adapter.emit({ jsonrpc: "2.0", id: 1, result: {} });
+    await waitFor(() => forwarded.length === 1);
+    const frameRecords = records.filter((record) =>
+      record.includes("adapter ACP frame received")
+    );
+    for (const record of frameRecords) {
+      assertEquals(record.includes('"level":"DEBUG"'), false, record);
+    }
+    await client.stop();
+  } finally {
+    installLogger(createLogger(createStderrLogSink()));
+  }
+});
+
 /** A bundled CLI beside a fake adapter, a pinned one, and one on a fake PATH. */
 async function cliLayout(root: string) {
   const files = {

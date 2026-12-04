@@ -291,7 +291,7 @@ export class ClaudeClient {
           });
           continue;
         }
-        log.debug("adapter ACP frame received", {
+        log.trace("adapter ACP frame received", {
           context: { pid: process.pid, ...summarize(frame) },
         });
         this.#onAcpFrame(this.#guard?.outbound(frame) ?? frame);
