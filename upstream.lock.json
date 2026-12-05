@@ -1,9 +1,9 @@
 {
   "adapter": {
     "name": "@agentclientprotocol/claude-agent-acp",
-    "version": "0.114.0",
-    "integrity": "sha512-FpT4/Nshn1XrC7rr45cNr+0fEk4qSPrpsQsDvjhepP4hD09dq2hmDqtg5iXWyIzqmCdkBsaLGAt1MRy+xTOoKg==",
-    "tarball": "https://registry.npmjs.org/@agentclientprotocol/claude-agent-acp/-/claude-agent-acp-0.114.0.tgz"
+    "version": "0.115.0",
+    "integrity": "sha512-WxyrTIe4vXNgJ5+oaeBsDBWZGWIS1BrE1783kbJFSYb9GPoXsGty5oDwfVhmT+jk7K+WPOivaCKNRdPeKfPr1g==",
+    "tarball": "https://registry.npmjs.org/@agentclientprotocol/claude-agent-acp/-/claude-agent-acp-0.115.0.tgz"
   },
   "agentSdk": {
     "name": "@anthropic-ai/claude-agent-sdk",
